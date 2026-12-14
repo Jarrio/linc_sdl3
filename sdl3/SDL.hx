@@ -422,6 +422,16 @@ class SDL {
 		return Native.isPointOnDisplay(x, y);
 	}
 
+	/** The display whose top-left corner is at the point, in desktop coordinates, or 0 when none starts there. **/
+	public static function displayStartingAt(x:Int, y:Int):Int {
+		return Native.displayStartingAt(x, y);
+	}
+
+	/** A window position that centres the window on the display (SDL_WINDOWPOS_CENTERED_DISPLAY). **/
+	public static inline function centredOnDisplay(display:Int):Int {
+		return 0x2FFF0000 | display;
+	}
+
 	/** The display's current mode, or null on failure. **/
 	public static function getCurrentDisplayMode(display:Int):Null<DisplayMode> {
 		if (!Native.getCurrentDisplayMode(display)) {

@@ -53,6 +53,22 @@ namespace linc {
 			return display != 0 && SDL_GetDisplayBounds(display, &bounds) && SDL_PointInRect(&point, &bounds);
 		}
 
+		// The display whose top-left corner is the point, in desktop coordinates, or 0 when none starts there.
+		inline int displayStartingAt(int x, int y) {
+			int count = 0;
+			SDL_DisplayID *displays = SDL_GetDisplays(&count);
+			int found = 0;
+			for (int i = 0; i < count; i++) {
+				SDL_Rect bounds;
+				if (SDL_GetDisplayBounds(displays[i], &bounds) && bounds.x == x && bounds.y == y) {
+					found = (int)displays[i];
+					break;
+				}
+			}
+			SDL_free(displays);
+			return found;
+		}
+
 		// Wakes a thread blocked in SDL_WaitEvent(Timeout); safe to call from any thread.
 		inline bool pushUserEvent(int code) {
 			SDL_Event event;

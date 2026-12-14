@@ -272,6 +272,9 @@ extern class Native {
 	@:native("linc::sdl3::isPointOnDisplay")
 	static function isPointOnDisplay(x:Int, y:Int):Bool;
 
+	@:native("linc::sdl3::displayStartingAt")
+	static function displayStartingAt(x:Int, y:Int):Int;
+
 	@:native("linc::sdl3::getWindowSize")
 	static function getWindowSize(window:NativeWindow):Bool;
 
