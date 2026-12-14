@@ -197,7 +197,12 @@ class Event {
 /**
 	The SDL3 calls simple needs. Every function is a real static function, so a `-D scriptable` host
 	compiles it and cppia scripts can call it. Constants are inline, so scripts get the values.
+
+	Its C++ name is `sdl3.SDLApi`: as `sdl3.SDL`, hxcpp writes its header to `include/sdl3/SDL.h`,
+	which on a file system that ignores case (Windows, macOS) is found in place of SDL's own
+	`<SDL3/SDL.h>`.
 **/
+@:native("sdl3.SDLApi")
 class SDL {
 	public static inline var INIT_VIDEO = 0x20;
 
